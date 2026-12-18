@@ -8,7 +8,7 @@ import { Suspense } from "react";
 export default async function All(){
 
      return (
-          <div className="container mx-auto">
+        <div className="container mx-auto">
         <Header></Header>
         <Nav></Nav>
         <main className="p-3">

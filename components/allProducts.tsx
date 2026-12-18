@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 
 export default function AllProducts(){
      
@@ -27,9 +29,23 @@ export default function AllProducts(){
                     {
                          data.map(elem=>(
                               <div key={elem.id} className="border rounded p-3">
-                                   <img src={elem.thumbnail} alt={elem.title} width={300} height={300}/>
-                                   <h3 className="font-bold text-2xl">{elem.title}</h3>
-                                   <p className="my-2">{elem.description}</p>
+                                   <Link href={"/all/"+elem.id}>
+                                        <Image className="block m-auto" src={elem.thumbnail} alt={elem.title} width={300} height={300}/>
+                                        <h3 className="font-bold text-2xl">{elem.title}</h3>
+                                        {/* <p className="my-2">{elem.description}</p> */}
+                                        <p className="my-2">Price: {elem.price}</p>
+                                        <p className="my-2"> 
+                                             <span className={"rating s"+ Math.round(elem.rating)}>
+                                                  <span>★</span>
+                                                  <span>★</span>
+                                                  <span>★</span>
+                                                  <span>★</span>
+                                                  <span>★</span>
+                                             </span>
+
+                                             {elem.rating}
+                                        </p>
+                                   </Link>
                               </div>
                          ))
                     }

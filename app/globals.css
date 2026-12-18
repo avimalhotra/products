@@ -5,6 +5,15 @@
   --foreground: #171717;
 }
 
+
+.rating span{ color: transparent; }
+.rating.s1 span:nth-child(1){ color: #fff; }
+.rating.s2 span:nth-child(1),.rating.s2 span:nth-child(2){ color: #fff; }
+.rating.s3 span:nth-child(1),.rating.s3 span:nth-child(2),.rating.s3 span:nth-child(3){ color: #fff; }
+.rating.s4 span:nth-child(1),.rating.s4 span:nth-child(2),.rating.s4 span:nth-child(3),.rating.s4 span:nth-child(4){ color: #fff; }
+.rating.s5 span:nth-child(1),.rating.s5 span:nth-child(2),.rating.s5 span:nth-child(3),.rating.s5 span:nth-child(4),.rating.s5 span:nth-child(5){ color: #fff; }
+
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

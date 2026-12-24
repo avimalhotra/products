@@ -8,9 +8,6 @@ export default async function SinglePage({params}){
 
      const res=await fetch(`https://dummyjson.com/product/${slug}`);
      const data=await res.json();
-
-     console.log( data );
-          
      
      return (
                 <div className="container mx-auto">

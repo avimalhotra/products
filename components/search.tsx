@@ -6,21 +6,20 @@ import Image from "next/image";
 
 export default function SearchPage(){
      
-     const [data,setData]=useState([]);
+     const [data,setData]=useState<{total:number, products:any[]}[]>([]);
      const [err,setError]=useState(false);
 
-     console.log( data[0]?.products );
      
 
-     async function getSearch(e){
+     async function getSearch(e:React.FormEvent){
           e.preventDefault();
-          const q=e.target.query.value.trim();
+          const q=(e.target as HTMLFormElement).query.value.trim(); 
           
           try{
                const res=await fetch(`https://dummyjson.com/products/search?q=${q}`);
-               if(!res.ok){ throw new Error(res.status) }
-               const data=await res.json();
-               setData([data]);
+               if(!res.ok){ throw new Error(`Request failed with status ${res.status}`) }
+               const data:{total:number, products:any[]}=await res.json();
+               setData( [data] );
           }
           catch(e){
                setError(true);

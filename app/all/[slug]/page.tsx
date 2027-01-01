@@ -3,7 +3,7 @@ import Footer from "@/components/footer";
 import Nav from "@/components/nav";
 import Image from "next/image";
 
-export default async function SinglePage({params}){
+export default async function SinglePage({params}:{params:{slug:string}}){
      const { slug } = await params;
 
      const res=await fetch(`https://dummyjson.com/product/${slug}`);
